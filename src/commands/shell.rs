@@ -70,8 +70,11 @@ if "%~1"=="--help" goto help
 if /i "%~1"=="shell-integration" goto shelli
 if /i "%~1"=="go" goto go
 
+tp.exe %*
+goto :eof
+
 :go
-    for /f "delims=" %%i in ('tp.exe go %*') do cd /d "%%i"
+    for /f "delims=" %%i in ('tp.exe go %~2') do cd /d "%%i"
     goto :eof
 
 :back
@@ -115,6 +118,6 @@ if /i "%~1"=="go" goto go
     goto :eof
 
 :shelli
-    tp.exe shell-integration
+    tp.exe shell-integration %~2
     goto :eof
 "#;
