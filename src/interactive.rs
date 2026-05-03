@@ -7,7 +7,7 @@ pub fn pick_mark(store: &Store, query: Option<&str>) -> Result<Option<String>> {
     let marks: Vec<_> = store.list_marks().into_iter().map(|(k, _)| k.clone()).collect();
 
     if marks.is_empty() {
-        println!("No marks found. Add one with 'tp add <name>'");
+        eprintln!("No marks found. Add one with 'tp add <name>'");
         return Ok(None);
     }
 
@@ -23,28 +23,28 @@ pub fn pick_mark(store: &Store, query: Option<&str>) -> Result<Option<String>> {
             matched.sort_by(|a, b| b.1.cmp(&a.1));
 
             if matched.is_empty() {
-                println!("No matching marks found for '{}'", q);
+                eprintln!("No matching marks found for '{}'", q);
                 return Ok(None);
             }
 
-            // Print matches
-            println!("\n  Matches for '{}':", q);
+            // Print matches to stderr
+            eprintln!("\n  Matches for '{}':", q);
             for (i, (name, _)) in matched.iter().enumerate() {
-                println!("  {}. {}", i + 1, name);
+                eprintln!("  {}. {}", i + 1, name);
             }
-            println!();
+            eprintln!();
 
             // For simplicity, just pick the first match
             Ok(Some(matched[0].0.clone()))
         }
         _ => {
-            // List all marks
-            println!("\n  Available marks:");
+            // List all marks to stderr
+            eprintln!("\n  Available marks:");
             for (i, (name, mark)) in store.list_marks().iter().enumerate() {
                 let path = crate::config::contract_path(&mark.path);
-                println!("  {}. {} -> {}", i + 1, name, path);
+                eprintln!("  {}. {} -> {}", i + 1, name, path);
             }
-            println!();
+            eprintln!();
 
             // For now, just pick the first one (interactive selection can be enhanced later)
             Ok(marks.first().cloned())

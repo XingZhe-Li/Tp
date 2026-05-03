@@ -25,7 +25,7 @@ pub fn go_to_mark(store: &mut Store, name: Option<&str>) -> Result<()> {
 
     // Verify path still exists
     if !mark.path.exists() {
-        println!("Warning: path '{}' no longer exists", mark.path.display());
+        eprintln!("Warning: path '{}' no longer exists", mark.path.display());
         return Err(TpError::PathNotFound(mark.path));
     }
 
@@ -35,7 +35,7 @@ pub fn go_to_mark(store: &mut Store, name: Option<&str>) -> Result<()> {
     // Touch the mark to update usage stats
     store.touch_mark(&target_name)?;
 
-    // Output the target path
+    // Output the target path to stdout (for `for /f` capture in CMD)
     println!("{}", mark.path.display());
     Ok(())
 }

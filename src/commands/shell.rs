@@ -52,24 +52,23 @@ end
 const CMD_SCRIPT: &str = r#"@echo off
 REM tp - directory jumper for CMD
 REM Usage:
-REM   1. Save this as tp.bat in a location in PATH (e.g., C:\Windows\System32)
-REM   2. Open CMD and use: tp work  (shorthand for tp go work)
-REM   3. For other commands: tp list, tp add, etc.
+REM   Save this as tp.bat in a PATH location, alongside tp.exe.
+REM   Then: tp work, tp list, tp add project, etc.
 
 if "%~1"=="" goto go
-if "%~1"=="back" goto back
-if "%~1"=="list" goto list
-if "%~1"=="add" goto add
-if "%~1"=="remove" goto remove
-if "%~1"=="open" goto open
-if "%~1"=="edit" goto edit
-if "%~1"=="clean" goto clean
-if "%~1"=="export" goto export
-if "%~1"=="import" goto import
+if /i "%~1"=="back" goto back
+if /i "%~1"=="list" goto list
+if /i "%~1"=="add" goto add
+if /i "%~1"=="remove" goto remove
+if /i "%~1"=="open" goto open
+if /i "%~1"=="edit" goto edit
+if /i "%~1"=="clean" goto clean
+if /i "%~1"=="export" goto export
+if /i "%~1"=="import" goto import
 if "%~1"=="-h" goto help
 if "%~1"=="--help" goto help
-if "%~1"=="shell-integration" goto shelli
-goto go
+if /i "%~1"=="shell-integration" goto shelli
+if /i "%~1"=="go" goto go
 
 :go
     for /f "delims=" %%i in ('tp.exe go %*') do cd /d "%%i"
@@ -84,18 +83,15 @@ goto go
     goto :eof
 
 :add
-    shift
-    tp.exe add %*
+    tp.exe %*
     goto :eof
 
 :remove
-    shift
-    tp.exe remove %*
+    tp.exe %*
     goto :eof
 
 :open
-    shift
-    tp.exe open %*
+    tp.exe %*
     goto :eof
 
 :edit
@@ -103,18 +99,15 @@ goto go
     goto :eof
 
 :clean
-    shift
-    tp.exe clean %*
+    tp.exe %*
     goto :eof
 
 :export
-    shift
-    tp.exe export %*
+    tp.exe %*
     goto :eof
 
 :import
-    shift
-    tp.exe import %*
+    tp.exe %*
     goto :eof
 
 :help
