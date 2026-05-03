@@ -55,7 +55,7 @@ REM Usage:
 REM   Save this as tp.bat in a PATH location, alongside tp.exe.
 REM   Then: tp work, tp list, tp add project, etc.
 
-if "%~1"=="" goto go
+if "%~1"=="" goto help
 if /i "%~1"=="back" goto back
 if /i "%~1"=="list" goto list
 if /i "%~1"=="add" goto add
